@@ -1,0 +1,19 @@
+name = "gimle_lean"
+version = "0.1.0"
+description = "Reusable mathematics in analysis, PDEs, streams, probability, finance, and linear algebra"
+keywords = ["mathematics", "analysis", "pde", "formal-power-series"]
+license = "MIT"
+defaultTargets = ["GimleLean", "GimleLeanTest"]
+
+[[require]]
+name = "atlas"
+git = "https://github.com/facebookresearch/atlas-lean.git"
+rev = "ee898eed9195eb2914e8f75f888e27f1e9c66fed"
+
+[[lean_lib]]
+name = "GimleLean"
+globs = ["GimleLean", "GimleLean.*"]
+
+[[lean_lib]]
+name = "GimleLeanTest"
+globs = ["GimleLeanTest.*"]

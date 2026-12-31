@@ -60,6 +60,20 @@ The modules document their statements and assumptions. Import `GimleLean` to
 load the whole library, or import individual modules for a smaller dependency
 surface.
 
+## Brownian step integrals
+
+The [finite Itô isometry](GimleLean/Probability/BrownianStep.lean) applies
+to square-integrable weights chosen from the Brownian path up to each
+left endpoint. On a deterministic nondecreasing grid, the sum of weighted
+increments has mean zero and second moment `∑ᵢ E[Hᵢ²] (tᵢ₊₁ − tᵢ)`.
+Splitting an interval while keeping its weight fixed preserves the sum
+pathwise. On a common grid, replacing each weight by the difference of two
+weights gives the exact squared L² distance between the sums.
+
+In the [examples](GimleLeanTest/Probability/BrownianStep.lean), the sum
+`B₀(B₁ − B₀) + B₁(B₂ − B₁) + B₂(B₃ − B₂)` has second moment three.
+The module covers finite step integrands.
+
 ## Uneven observations of an Ornstein–Uhlenbeck process
 
 For a centred Gaussian process with the zero-start Ornstein–Uhlenbeck

@@ -40,6 +40,9 @@ public import GimleLeanTest.Probability.AdditiveLangevin
 public import GimleLeanTest.Probability.Approximation
 public import GimleLeanTest.Probability.BrownianCrossings
 public import GimleLeanTest.Probability.BrownianIntegrand
+public import GimleLeanTest.Probability.BrownianIto
+public import GimleLeanTest.Probability.BrownianItoL2
+public import GimleLeanTest.Probability.BrownianProduct
 public import GimleLeanTest.Probability.BrownianSafety
 public import GimleLeanTest.Probability.BrownianSquare
 public import GimleLeanTest.Probability.BrownianStep
@@ -54,6 +57,7 @@ public import GimleLeanTest.Probability.Stepped
 public import GimleLeanTest.Probability.SteppedTransfer
 public import GimleLeanTest.Probability.StoppedTransfer
 public import GimleLeanTest.Probability.TimeEnergy
+public import GimleLeanTest.Probability.WeightedVariation
 public import GimleLeanTest.Streams.AnalyticHeat
 public import GimleLeanTest.Streams.Burgers
 public import GimleLeanTest.Streams.Coefficients

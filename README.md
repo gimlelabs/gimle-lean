@@ -83,6 +83,21 @@ This handles unrelated grids. The values on elementary intervals determine
 the linear isometry into L²(P) uniquely.
 All integrals in this domain have mean zero.
 
+### Continuous adapted integrands
+
+Suppose `H` is measurable at each time, uses only the Brownian past,
+has almost surely continuous paths and has finite integrated second
+moment on `[0,T]`. The [dyadic left sums](GimleLean/Probability/ContinuousItoSums.lean)
+converge in probability to the Itô integral. A deterministic subsequence
+converges almost surely. The proof first clips the weights and then
+refines the grid, so it needs no second moment bound on the path maximum.
+
+Suppose in addition that `H` is jointly measurable and the drift has
+almost surely continuous paths. At each fixed horizon the
+[Euler sum theorem](GimleLean/Probability/EulerItoSums.lean) identifies
+a limit in probability of uniform drift and noise sums with the initial
+value plus the ordinary drift integral and the Itô integral.
+
 ### How should we sample Brownian motion?
 
 For [Brownian motion as the integrand](GimleLean/Probability/BrownianIntegrand.lean),

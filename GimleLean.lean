@@ -54,6 +54,7 @@ public import GimleLean.Probability.BrownianProduct
 public import GimleLean.Probability.BrownianSquare
 public import GimleLean.Probability.BrownianStep
 public import GimleLean.Probability.BrownianVariation
+public import GimleLean.Probability.ContinuousItoSums
 public import GimleLean.Probability.Contraction
 public import GimleLean.Probability.CubicEuler
 public import GimleLean.Probability.CubicFactor
@@ -65,6 +66,7 @@ public import GimleLean.Probability.CubicSplit
 public import GimleLean.Probability.DampedCrossing
 public import GimleLean.Probability.DampedEuler
 public import GimleLean.Probability.DampedMoments
+public import GimleLean.Probability.EulerItoSums
 public import GimleLean.Probability.EulerMoments
 public import GimleLean.Probability.FeedbackBarrier
 public import GimleLean.Probability.FeedbackEuler
@@ -74,6 +76,8 @@ public import GimleLean.Probability.GeometricCrossing
 public import GimleLean.Probability.GeometricEuler
 public import GimleLean.Probability.GeometricMoments
 public import GimleLean.Probability.GridTransfer
+public import GimleLean.Probability.ItoConvergence
+public import GimleLean.Probability.ItoDyadicStep
 public import GimleLean.Probability.ItoIntegral
 public import GimleLean.Probability.OUInnovations
 public import GimleLean.Probability.OUSafety

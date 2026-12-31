@@ -3,9 +3,8 @@
 module
 
 public import GimleLean.Probability.BrownianIto
-public import GimleLean.Probability.ItoIntegral
+public import GimleLean.Probability.ItoDyadicStep
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-public import Mathlib.Order.Interval.Set.Union
 
 /-!
 # Itô's formula in L²
@@ -54,22 +53,14 @@ private theorem weight_error {s t : ℝ≥0} (hs : s ≤ t) :
 
 /-- Left endpoint approximation to g(B) in the space of integrands. -/
 noncomputable def dyadicIntegrand (k : ℕ) : itoSpace B P :=
-  ∑ i : Fin (2 ^ k), (⟨dyadicTime T k i, dyadicTime T k (i.val + 1),
-    dyadicTime_mono T k (Nat.le_succ i), g ∘ B (dyadicTime T k i),
-    hg.continuous.measurable.comp (brownianPast_eval B le_rfl),
-    brownian_lipschitz_memLp hB hg _⟩ : ItoInterval B P).integrand
+  itoDyadicStep (H := fun s => g ∘ B s) T
+    (fun _ => hg.continuous.measurable.comp (brownianPast_eval B le_rfl))
+    (brownian_lipschitz_memLp hB hg) k
 
 private theorem grid_ae (k : ℕ) :
     ⇑(itoIntegral hB (dyadicIntegrand hB T hg k)) =ᵐ[P]
-      itoSum B (dyadicTime T k) (fun i => g ∘ B (dyadicTime T k i)) (2 ^ k) := by
-  have hm : ∀ i < 2 ^ k, Measurable[brownianPast B (dyadicTime T k i)]
-      (g ∘ B (dyadicTime T k i)) :=
-    fun _ _ => hg.continuous.measurable.comp (brownianPast_eval B le_rfl)
-  have hi : ∀ i < 2 ^ k, MemLp (g ∘ B (dyadicTime T k i)) 2 P := fun _ _ => brownian_lipschitz_memLp hB hg _
-  have he := itoIntegral_grid hB (dyadicTime_mono T k) hm hi
-  unfold dyadicIntegrand
-  rw [he]
-  exact (itoSum_moments hB (dyadicTime_mono T k) hm hi).1.coeFn_toLp
+      itoSum B (dyadicTime T k) (fun i => g ∘ B (dyadicTime T k i)) (2 ^ k) :=
+  itoDyadicStep_integral T _ (brownian_lipschitz_memLp hB hg) hB k
 
 /-- Squared distance between left approximations, uniformly in the
 number of subsequent dyadic refinements. -/
@@ -168,56 +159,6 @@ theorem brownian_ito_lipschitz (h : IsBrownianReal B P) (U : ℝ≥0)
   exact tendsto_nhds_unique hx (((hw f hf).comp hr.tendsto_atTop).congr'
     (Eventually.of_forall fun i => (hy (r i)).symm))
 
-private theorem grid_sample (k : ℕ) :
-    ∀ᵐ s : ℝ, ∃ u : ℝ≥0, dist (u : ℝ) (s.toNNReal : ℝ) ≤ (T : ℝ) / 2 ^ k ∧
-      ⇑((dyadicIntegrand hB T hg k).val s) =ᵐ[P]
-        (Set.Ioc (0 : ℝ) T).indicator (fun _ => g ∘ B u) s := by
-  let t (i : ℕ) : ℝ := dyadicTime T k i
-  let J (i : Fin (2 ^ k)) := Set.Ioc (t i) (t (i.val + 1))
-  let V (i : Fin (2 ^ k)) := (brownian_lipschitz_memLp hB hg (dyadicTime T k i)).toLp _
-  have he : ⇑(dyadicIntegrand hB T hg k).val =ᵐ[volume]
-      fun s => ∑ i, (J i).indicator (fun _ => V i) s := by
-    unfold dyadicIntegrand
-    rw [Submodule.coe_sum]
-    refine (Lp.coeFn_fun_finsetSum _ _).trans ?_
-    have hi (i : Fin (2 ^ k)) :
-        ⇑(indicatorConstLp (μ := volume) 2 (show MeasurableSet (J i) from measurableSet_Ioc)
-          (by simp [J, Real.volume_Ioc]) (V i)) =ᵐ[volume] (J i).indicator (fun _ => V i) :=
-      indicatorConstLp_coeFn
-    filter_upwards [ae_all_iff.mpr hi] with s h
-    exact Finset.sum_congr rfl fun i _ => h i
-  filter_upwards [he] with s hs
-  rw [hs]
-  have hm : Monotone t := fun _ _ h => NNReal.coe_le_coe.mpr (dyadicTime_mono T k h)
-  by_cases h : s ∈ Set.Ioc (0 : ℝ) T
-  · have h' : s ∈ Set.Ioc (t 0) (t (2 ^ k)) := by simpa [t] using h
-    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (Ioc_subset_biUnion_Ioc (2 ^ k) t h')
-    obtain ⟨hin, hi⟩ := Set.mem_iUnion.mp hi
-    let a : Fin (2 ^ k) := ⟨i, Finset.mem_range.mp hin⟩
-    refine ⟨dyadicTime T k i, ?_, ?_⟩
-    · rw [Real.coe_toNNReal _ h.1.le, dist_comm, Real.dist_eq,
-        abs_of_nonneg (sub_nonneg.mpr hi.1.le)]
-      apply (sub_le_sub hi.2 (le_refl (t i))).trans
-      simp [t, dyadicTime, add_mul]
-    · rw [Finset.sum_eq_single_of_mem a (Finset.mem_univ _),
-        Set.indicator_of_mem (show s ∈ J a from hi), Set.indicator_of_mem h]
-      · exact (brownian_lipschitz_memLp hB hg _).coeFn_toLp
-      intro j _ hj
-      apply Set.indicator_of_notMem
-      intro hj'
-      rcases lt_or_gt_of_ne (show j.val ≠ i from fun e => hj (Fin.ext e)) with hlt | hgt
-      · exact hi.1.not_ge (hj'.2.trans (hm hlt))
-      · exact hj'.1.not_ge (hi.2.trans (hm hgt))
-  · refine ⟨s.toNNReal, by rw [dist_self]; positivity, ?_⟩
-    rw [Set.indicator_of_notMem h, Finset.sum_eq_zero]
-    · exact Lp.coeFn_zero _ _ _
-    intro i _
-    apply Set.indicator_of_notMem
-    intro hi
-    apply h
-    have hu := hi.2.trans (hm i.isLt)
-    exact ⟨lt_of_le_of_lt (NNReal.coe_nonneg _) hi.1, by simpa [t] using hu⟩
-
 /-- For almost every time, the L² limit agrees almost surely with g(B)
 on (0,T] and with zero off that interval. -/
 theorem dyadicIntegrand_limit_ae (h : IsBrownianReal B P) (U : ℝ≥0)
@@ -227,7 +168,9 @@ theorem dyadicIntegrand_limit_ae (h : IsBrownianReal B P) (U : ℝ≥0)
       (Set.Ioc (0 : ℝ) U).indicator (fun t => g ∘ B t.toNNReal) s := by
   obtain ⟨r, hr, ha⟩ := (tendstoInMeasure_of_tendsto_Lp
     (tendsto_subtype_rng.mp hH)).exists_seq_tendsto_ae
-  filter_upwards [ha, ae_all_iff.mpr (grid_sample h.toIsPreBrownianReal U hl)] with s hs he
+  filter_upwards [ha, ae_all_iff.mpr (itoDyadicStep_sample U
+      (fun s => hl.continuous.measurable.comp (brownianPast_eval B (s := s) le_rfl))
+      (brownian_lipschitz_memLp h.toIsPreBrownianReal hl))] with s hs he
   choose u hu hv using he
   have ht : Tendsto u atTop (𝓝 s.toNNReal) := by
     rw [← NNReal.tendsto_coe, tendsto_iff_dist_tendsto_zero]
@@ -238,7 +181,7 @@ theorem dyadicIntegrand_limit_ae (h : IsBrownianReal B P) (U : ℝ≥0)
   obtain ⟨q, hq, hb⟩ := (tendstoInMeasure_of_tendsto_Lp hs).exists_seq_tendsto_ae
   filter_upwards [hb, ae_all_iff.mpr hv, h.cont] with ω hw hx hc
   refine tendsto_nhds_unique hw ?_
-  simp only [hx]
+  simp only [dyadicIntegrand, hx]
   by_cases hm : s ∈ Set.Ioc (0 : ℝ) U
   · simp only [Set.indicator_of_mem hm, Function.comp_apply]
     exact ((hl.continuous.comp hc).continuousAt.tendsto.comp ht).comp

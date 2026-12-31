@@ -60,6 +60,7 @@ public import GimleLeanTest.Probability.ExponentialIto
 public import GimleLeanTest.Probability.ItoIntegral
 public import GimleLeanTest.Probability.MaximalEulerError
 public import GimleLeanTest.Probability.OUSafety
+public import GimleLeanTest.Probability.SquareIntegralCrossing
 public import GimleLeanTest.Probability.Stepped
 public import GimleLeanTest.Probability.SteppedTransfer
 public import GimleLeanTest.Probability.StoppedTransfer

@@ -34,7 +34,8 @@ variable [MeasurableSpace Ω] {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ}
 section
 include hB
 
-private theorem square_stats {s u : ℝ≥0} (hs : s ≤ u) :
+/-- Mean, variance and square integrability of a squared Brownian increment. -/
+theorem brownian_increment_square_stats {s u : ℝ≥0} (hs : s ≤ u) :
     let X := fun ω => (B u ω - B s ω) ^ 2
     MemLp X 2 P ∧ (∫ ω, X ω ∂P) = (u : ℝ) - s ∧
       Var[X; P] = 2 * ((u : ℝ) - s) ^ 2 := by
@@ -72,7 +73,7 @@ theorem quadraticSum_moments (ht : Monotone t) (n : ℕ) :
     MemLp (quadraticSum B t n) 2 P ∧
       (∫ ω, quadraticSum B t n ω ∂P) = (t n : ℝ) - t 0 := by
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
-  have hs (i : ℕ) := square_stats hB (ht (Nat.le_succ i))
+  have hs (i : ℕ) := brownian_increment_square_stats hB (ht (Nat.le_succ i))
   refine ⟨memLp_finsetSum _ (fun i _ => (hs i).1), ?_⟩
   unfold quadraticSum
   rw [integral_finsetSum]
@@ -86,7 +87,7 @@ theorem quadraticSum_error (ht : Monotone t) (n : ℕ) :
       2 * ∑ i ∈ Finset.range n, ((t (i + 1) : ℝ) - t i) ^ 2 := by
   have := (hB.hasLaw_eval 0).isProbabilityMeasure
   let X := fun i ω => (B (t (i + 1)) ω - B (t i) ω) ^ 2
-  have hs (i : ℕ) := square_stats hB (ht (Nat.le_succ i))
+  have hs (i : ℕ) := brownian_increment_square_stats hB (ht (Nat.le_succ i))
   have hind : Set.Pairwise ↑(Finset.range n) (fun i j => IndepFun (X i) (X j) P) := by
     intro i _ j _ hij
     have hm : Measurable (fun x : ℝ => x ^ 2) := by fun_prop

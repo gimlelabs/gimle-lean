@@ -92,6 +92,7 @@ public import GimleLean.Probability.MaximalEulerError
 public import GimleLean.Probability.OUInnovations
 public import GimleLean.Probability.OUSafety
 public import GimleLean.Probability.SplitEuler
+public import GimleLean.Probability.SquareIntegralCrossing
 public import GimleLean.Probability.Stepped
 public import GimleLean.Probability.SteppedTransfer
 public import GimleLean.Probability.StochasticError

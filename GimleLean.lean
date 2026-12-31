@@ -48,6 +48,9 @@ public import GimleLean.Probability.AdditiveLangevin
 public import GimleLean.Probability.BrownianIncrements
 public import GimleLean.Probability.BrownianIntegrand
 public import GimleLean.Probability.BrownianInterval
+public import GimleLean.Probability.BrownianIto
+public import GimleLean.Probability.BrownianItoL2
+public import GimleLean.Probability.BrownianProduct
 public import GimleLean.Probability.BrownianSquare
 public import GimleLean.Probability.BrownianStep
 public import GimleLean.Probability.BrownianVariation
@@ -82,6 +85,7 @@ public import GimleLean.Probability.StoppedTransfer
 public import GimleLean.Probability.TimeEnergy
 public import GimleLean.Probability.WeightedError
 public import GimleLean.Probability.WeightedSquareError
+public import GimleLean.Probability.WeightedVariation
 public import GimleLean.Streams.AnalyticField
 public import GimleLean.Streams.AnalyticHeat
 public import GimleLean.Streams.Burgers

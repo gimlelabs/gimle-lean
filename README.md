@@ -123,6 +123,34 @@ exceptional null set suffices for all times. The
 [examples](GimleLeanTest/Probability/BrownianSquare.lean) include evaluation
 at a path-dependent time and convergence on nonnested deterministic grids.
 
+### Itô's formula and the product rule
+
+Fix a horizon `T` and use the dyadic subdivisions of `[0,T]`. For a real
+Brownian motion with almost surely continuous paths, on a single event
+of probability one the [chain rule](GimleLean/Probability/BrownianIto.lean)
+holds for every twice continuously differentiable function `f`.
+
+```text
+lim Σ f′(B(tᵢ)) ΔBᵢ = f(B(T)) − f(0) − ½ ∫₀ᵀ f″(B(s)) ds.
+```
+
+The [weighted variation](GimleLean/Probability/WeightedVariation.lean)
+argument allows two different intermediate points in each interval.
+It gives the [covariation](GimleLean/Probability/BrownianProduct.lean)
+of `f(B)` and `g(B)` as the time integral of `f′(B) g′(B)` for C¹ functions.
+For C² functions both left sums in the product rule converge individually.
+For example, the [product of B and B²](GimleLeanTest/Probability/BrownianProduct.lean)
+has correction `2 ∫₀ᵀ B(s) ds`.
+
+The pathwise formula includes [all polynomials](GimleLeanTest/Probability/BrownianIto.lean)
+without growth restrictions. When `f′` is globally K-Lipschitz, the
+[L² theorem](GimleLean/Probability/BrownianItoL2.lean) identifies the stochastic
+term with the Itô integral of the L² limit `H` of the step integrands.
+For almost every time `s`, `H(s)` equals `f′(B(s))` on `(0,T]` and zero
+elsewhere, almost surely. The squared L² distance from the level `k`
+step integrand to `H` is at most `K² T² / 2ᵏ`. The
+[cosine example](GimleLeanTest/Probability/BrownianItoL2.lean) uses `f = sin`.
+
 ## Uneven observations of an Ornstein–Uhlenbeck process
 
 For a centred Gaussian process with the zero-start Ornstein–Uhlenbeck

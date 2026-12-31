@@ -45,7 +45,9 @@ compatible dependency revisions.
   [Cole–Hopf](GimleLean/Streams/ColeHopf.lean),
   [Fourier and Euler solutions](GimleLean/Streams/EulerSolution.lean), and
   [Galerkin families](GimleLean/PDE/GalerkinFamily.lean).
-- **Probability and finance:** [stepped systems](GimleLean/Probability/Stepped.lean)
+- **Probability and finance:** [stepped systems](GimleLean/Probability/Stepped.lean),
+  [continuous crossing bounds](GimleLean/Probability/GridTransfer.lean),
+  [Euler error estimates](GimleLean/Probability/EulerMoments.lean),
   and [pathwise hedging](GimleLean/Finance/PathwiseHedging.lean).
 - **Linear algebra:** [rational quadratic forms](GimleLean/LinearAlgebra/RationalQuadraticForm.lean),
   [LDLᵀ certificates](GimleLean/LinearAlgebra/RationalLDL.lean), and
@@ -57,6 +59,35 @@ compatible dependency revisions.
 The modules document their statements and assumptions. Import `GimleLean` to
 load the whole library, or import individual modules for a smaller dependency
 surface.
+
+## From grid observations to a continuous crossing bound
+
+These modules were added after `v0.1.0`. To try them in this checkout, run
+`lake build GimleLeanTest.Probability.CubicSafety`.
+
+Suppose a continuous path reaches a level `b > 0` by time `T`. A grid can
+miss the peak, but every sufficiently fine uniform grid detects a crossing
+of each fixed lower level `0 < r < b`. [GridTransfer](GimleLean/Probability/GridTransfer.lean)
+uses this observation to pass probability bounds to the limit as `r`
+approaches `b`. [SteppedTransfer](GimleLean/Probability/SteppedTransfer.lean)
+requires the joint law of the inputs on each grid. Matching the individual
+marginals alone does not determine the crossing probability.
+
+For a numerical approximation, [StoppedTransfer](GimleLean/Probability/StoppedTransfer.lean)
+freezes the reference and numerical states together at the first exit of
+either state from a bounded interval. The local second-moment estimates
+must cover the step that crosses the boundary, including any overshoot.
+The [regressions](GimleLeanTest/Probability/StoppedTransfer.lean) include a
+path that exits and immediately returns.
+
+A direct pathwise argument works for additive noise. Given a standard
+Brownian motion `B`, the equation
+`dX = −X³ dt + dB` with `X₀ = 0` has a continuous solution satisfying
+`P(∃ t ∈ [0,T], |Xₜ| ≥ b) ≤ T/b²` for `b > 0`.
+The [proof](GimleLean/Probability/CubicSafety.lean) uses pathwise Euler
+approximation and bounds the drift of the squared state before exit.
+The [worked example](GimleLeanTest/Probability/CubicSafety.lean) gives a
+bound of `1/4` for reaching either `−2` or `2` by time one.
 
 ## Verify
 

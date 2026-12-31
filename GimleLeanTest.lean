@@ -36,7 +36,14 @@ public import GimleLeanTest.PDE.GalerkinFamily
 public import GimleLeanTest.PDE.MildDegreeThree
 public import GimleLeanTest.PDE.MildTable
 public import GimleLeanTest.PDE.ResidualPDE
+public import GimleLeanTest.Probability.Approximation
+public import GimleLeanTest.Probability.BrownianSafety
+public import GimleLeanTest.Probability.CubicSafety
+public import GimleLeanTest.Probability.EulerMoments
+public import GimleLeanTest.Probability.EulerSchemes
 public import GimleLeanTest.Probability.Stepped
+public import GimleLeanTest.Probability.SteppedTransfer
+public import GimleLeanTest.Probability.StoppedTransfer
 public import GimleLeanTest.Streams.AnalyticHeat
 public import GimleLeanTest.Streams.Burgers
 public import GimleLeanTest.Streams.Coefficients

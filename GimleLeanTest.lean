@@ -51,6 +51,7 @@ public import GimleLeanTest.Probability.ContinuousItoSums
 public import GimleLeanTest.Probability.CubicIto
 public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
+public import GimleLeanTest.Probability.DriftDiffusionDefect
 public import GimleLeanTest.Probability.EulerItoSums
 public import GimleLeanTest.Probability.EulerMoments
 public import GimleLeanTest.Probability.EulerSchemes

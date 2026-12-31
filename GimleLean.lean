@@ -67,6 +67,7 @@ public import GimleLean.Probability.CubicSplit
 public import GimleLean.Probability.DampedCrossing
 public import GimleLean.Probability.DampedEuler
 public import GimleLean.Probability.DampedMoments
+public import GimleLean.Probability.DriftDiffusionDefect
 public import GimleLean.Probability.EulerItoSums
 public import GimleLean.Probability.EulerMoments
 public import GimleLean.Probability.ExponentialIto
@@ -81,6 +82,7 @@ public import GimleLean.Probability.GeometricMoments
 public import GimleLean.Probability.GridTransfer
 public import GimleLean.Probability.ItoConvergence
 public import GimleLean.Probability.ItoDyadicStep
+public import GimleLean.Probability.ItoEnergy
 public import GimleLean.Probability.ItoIntegral
 public import GimleLean.Probability.OUInnovations
 public import GimleLean.Probability.OUSafety

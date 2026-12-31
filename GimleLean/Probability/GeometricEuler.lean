@@ -136,10 +136,6 @@ theorem geometric_grid_breach (σ : ℝ) (T : ℝ≥0) {r : ℝ} (hr : 0 < r)
 
 variable {Ω : Type*} {B : ℝ≥0 → Ω → ℝ}
 
-/-- The exponential Brownian path from one. -/
-noncomputable def geometricPath (σ : ℝ) (B : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
-  geometricFactor σ t (B t ω)
-
 /-- The first coordinate samples the exponential exactly, whatever evaluation
 point is used in the second coordinate. -/
 theorem geometric_pair_exact (σ : ℝ) (h : ℝ≥0) (q : ℝ × ℝ → ℝ)

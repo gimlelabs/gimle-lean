@@ -53,6 +53,7 @@ public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.EulerItoSums
 public import GimleLeanTest.Probability.EulerMoments
 public import GimleLeanTest.Probability.EulerSchemes
+public import GimleLeanTest.Probability.ExponentialIto
 public import GimleLeanTest.Probability.ItoIntegral
 public import GimleLeanTest.Probability.OUSafety
 public import GimleLeanTest.Probability.Stepped

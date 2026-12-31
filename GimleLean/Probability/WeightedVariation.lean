@@ -138,11 +138,17 @@ def HasWeightedVariation (T : ℝ≥0) (x : ℝ≥0 → ℝ) : Prop :=
       F (u k i, v k i) * (x (dyadicTime T k (i + 1)) - x (dyadicTime T k i)) ^ 2)
       atTop (𝓝 (∫ s in (0 : ℝ)..(T : ℝ), F (s, s)))
 
-/-- Almost surely, every continuously weighted sum of squared increments
-converges along dyadic subdivisions of this fixed interval. -/
-theorem dyadic_weighted_variation (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
-    ∀ᵐ ω ∂P, HasWeightedVariation T (fun s => B s ω) := by
-  filter_upwards [block_limits hB T] with ω hb
+private theorem weighted_limit (T : ℝ≥0) (w : ℕ → ℕ → ℝ)
+    (hw : ∀ n i, 0 ≤ w n i)
+    (hb : ∀ k j : ℕ, Tendsto (fun l : ℕ =>
+      ∑ i ∈ Finset.range (2 ^ l), w (l + k) (j * 2 ^ l + i))
+      atTop (𝓝 ((dyadicTime T k (j + 1) : ℝ) - dyadicTime T k j))) :
+  ∀ F : ℝ × ℝ → ℝ, Continuous F → ∀ u v : ℕ → ℕ → ℝ,
+    (∀ k i, u k i ∈ Set.Icc (dyadicTime T k i : ℝ) (dyadicTime T k (i + 1))) →
+    (∀ k i, v k i ∈ Set.Icc (dyadicTime T k i : ℝ) (dyadicTime T k (i + 1))) →
+    Tendsto (fun k : ℕ => ∑ i ∈ Finset.range (2 ^ k),
+      F (u k i, v k i) * w k i)
+      atTop (𝓝 (∫ s in (0 : ℝ)..(T : ℝ), F (s, s))) := by
   intro F hc u v hu hv
   refine Metric.tendsto_nhds.mpr fun ε hε => ?_
   let η := ε / (2 * (T : ℝ) + 1)
@@ -150,7 +156,6 @@ theorem dyadic_weighted_variation (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
   obtain ⟨k, hk⟩ := small_cells T F hc hη
   let t (j : ℕ) : ℝ := dyadicTime T k j
   let d (j : ℕ) := t (j + 1) - t j
-  let w (n i : ℕ) := (B (dyadicTime T n (i + 1)) ω - B (dyadicTime T n i) ω) ^ 2
   let q (j l : ℕ) := ∑ i ∈ Finset.range (2 ^ l), w (l + k) (j * 2 ^ l + i)
   let c (j : ℕ) := F (t j, t j)
   let err (j l : ℕ) := η * q j l + |c j * q j l - c j * d j| + η * d j
@@ -181,7 +186,35 @@ theorem dyadic_weighted_variation (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
   exact cell_error F hc (NNReal.coe_le_coe.mpr (dyadicTime_mono T k (Nat.le_succ j)))
     (hk j (Finset.mem_range.mp hj)) (2 ^ l)
     (fun i => u (l + k) (j * 2 ^ l + i)) (fun i => v (l + k) (j * 2 ^ l + i))
-    (fun i => w (l + k) (j * 2 ^ l + i)) (fun _ => sq_nonneg _)
+    (fun i => w (l + k) (j * 2 ^ l + i)) (fun _ => hw _ _)
     (tag_in_block hu k l j) (tag_in_block hv k l j)
+
+/-- Two time tags can be sampled independently in each dyadic
+cell without affecting the limiting integral. -/
+theorem dyadic_tagged_sum (T : ℝ≥0) (F : ℝ × ℝ → ℝ) (hc : Continuous F)
+    (u v : ℕ → ℕ → ℝ)
+    (hu : ∀ k i, u k i ∈ Set.Icc (dyadicTime T k i : ℝ) (dyadicTime T k (i + 1)))
+    (hv : ∀ k i, v k i ∈ Set.Icc (dyadicTime T k i : ℝ) (dyadicTime T k (i + 1))) :
+    Tendsto (fun k : ℕ => ∑ i ∈ Finset.range (2 ^ k),
+      F (u k i, v k i) * ((dyadicTime T k (i + 1) : ℝ) - dyadicTime T k i))
+      atTop (𝓝 (∫ s in (0 : ℝ)..(T : ℝ), F (s, s))) := by
+  refine weighted_limit T (fun k i => (dyadicTime T k (i + 1) : ℝ) - dyadicTime T k i)
+    (fun k i => sub_nonneg.mpr (NNReal.coe_le_coe.mpr (dyadicTime_mono T k (Nat.le_succ i))))
+    ?_ F hc u v hu hv
+  intro k j
+  refine tendsto_const_nhds.congr (fun l => ?_)
+  have he := Finset.sum_range_sub
+    (fun i => (dyadicTime T (l + k) (j * 2 ^ l + i) : ℝ)) (2 ^ l)
+  rw [Nat.add_zero, ← Nat.succ_mul, dyadicTime_refine, dyadicTime_refine] at he
+  exact he.symm
+
+/-- Almost surely, every continuously weighted sum of squared increments
+converges along dyadic subdivisions of this fixed interval. -/
+theorem dyadic_weighted_variation (hB : IsPreBrownianReal B P) (T : ℝ≥0) :
+    ∀ᵐ ω ∂P, HasWeightedVariation T (fun s => B s ω) := by
+  filter_upwards [block_limits hB T] with ω hb
+  exact weighted_limit T
+    (fun k i => (B (dyadicTime T k (i + 1)) ω - B (dyadicTime T k i) ω) ^ 2)
+    (fun _ _ => sq_nonneg _) hb
 
 end GimleLean.Probability

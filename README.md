@@ -166,6 +166,19 @@ elsewhere, almost surely. The squared L² distance from the level `k`
 step integrand to `H` is at most `K² T² / 2ᵏ`. The
 [cosine example](GimleLeanTest/Probability/BrownianItoL2.lean) uses `f = sin`.
 
+### Local Euler error
+
+For a scalar solution started at x, `ito_frozen_moments` identifies the exact
+mean-square error of freezing the stochastic integrand. The driftless theorem
+`diffusion_defect_moments` assumes joint measurability of g(X), an Itô
+representation at each time and a Lipschitz bound relative to x. The
+error is centred and its second moment is at most 4 K² g(x)² h² for 4 K² h ≤ 1.
+
+With drift f and diffusion g both K-Lipschitz, `drift_diffusion_defect_moments`
+bounds the squared bias by 16 K² h³ (f(x)² + g(x)²) and the second moment by
+64 K² h² (f(x)² + g(x)²) when h ≤ 1 and 32 K² h ≤ 1. This uses a common
+Brownian increment, finite drift energy and an Itô representation at each time.
+
 ## Uneven observations of an Ornstein–Uhlenbeck process
 
 For a centred Gaussian process with the zero-start Ornstein–Uhlenbeck

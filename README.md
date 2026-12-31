@@ -89,6 +89,22 @@ approximation and bounds the drift of the squared state before exit.
 The [worked example](GimleLeanTest/Probability/CubicSafety.lean) gives a
 bound of `1/4` for reaching either `−2` or `2` by time one.
 
+## One bound for all times
+
+For a standard Brownian motion `B`, put `G(t) = exp(B(t) − 3t/2)` and
+`X(t) = G(t) / √(1 + 2 ∫₀ᵗ G(s)² ds)`. The [split approximation](GimleLean/Probability/CubicNoise.lean)
+first applies the cubic drift step and then multiplies by the exponential
+increment. Comparing it with Euler up to first exit gives a crossing bound
+of `1/b²` for any positive level `b`, independent of the horizon.
+
+The [all-time proof](GimleLean/Probability/CubicNoiseSafety.lean) takes the
+increasing union of the crossing events over integer horizons. In particular,
+with probability at least `15/16`, the path stays strictly between zero and
+four for every nonnegative time. The [example](GimleLeanTest/Probability/CubicNoiseSafety.lean)
+also checks that strict safety at level one fails at time zero. These results
+concern the explicit formula above. Identifying it as a solution of a
+stochastic integral equation is a separate question.
+
 ## Verify
 
 Run `lake build` to build the library and the `GimleLeanTest` regression suite.

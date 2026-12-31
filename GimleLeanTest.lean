@@ -38,6 +38,7 @@ public import GimleLeanTest.PDE.MildTable
 public import GimleLeanTest.PDE.ResidualPDE
 public import GimleLeanTest.Probability.Approximation
 public import GimleLeanTest.Probability.BrownianSafety
+public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.EulerMoments
 public import GimleLeanTest.Probability.EulerSchemes

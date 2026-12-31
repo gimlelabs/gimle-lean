@@ -48,6 +48,7 @@ public import GimleLeanTest.Probability.BrownianSquare
 public import GimleLeanTest.Probability.BrownianStep
 public import GimleLeanTest.Probability.BrownianVariation
 public import GimleLeanTest.Probability.ContinuousItoSums
+public import GimleLeanTest.Probability.CubicIto
 public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.EulerItoSums

@@ -2,7 +2,7 @@
 
 module
 
-public import GimleLean.Probability.CubicFactor
+public import GimleLean.Probability.CubicIto
 public import GimleLean.Probability.CubicSplit
 public import GimleLean.Probability.DampedCrossing
 public import GimleLean.Probability.SplitEuler
@@ -25,24 +25,7 @@ namespace GimleLean.Probability
 
 open Stepped
 
-variable {Ω : Type*} {B : ℝ≥0 → Ω → ℝ}
-
-/-- The damped exponential divided by the square root of one plus twice
-its accumulated square integral. -/
-noncomputable def cubicNoise (B : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
-  dampedPath B t ω * cubicFactor (fun s => dampedPath B s ω) t
-
-/-- The factor keeps the entire trajectory in the positive half-line. -/
-theorem cubicNoise_pos (B : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
-    0 < cubicNoise B t ω :=
-  mul_pos (mul_pos (Real.exp_pos _) (Real.exp_pos _)) (cubicFactor_pos _ _)
-
-variable [MeasurableSpace Ω] {P : Measure Ω}
-
-/-- The process has continuous paths almost surely. -/
-theorem cubicNoise_continuous (hB : IsBrownianReal B P) :
-    ∀ᵐ ω ∂P, Continuous (fun t => cubicNoise B t ω) :=
-  (damped_continuous hB).mono fun _ hw => hw.mul (cubicFactor_continuous hw)
+variable {Ω : Type*} {B : ℝ≥0 → Ω → ℝ} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- The nonlinear split step applies the exact linear flow with a fresh
 increment. Its reference trajectory converges uniformly on grid marks. -/

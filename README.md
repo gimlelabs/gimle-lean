@@ -281,9 +281,16 @@ The [all-time proof](GimleLean/Probability/CubicNoiseSafety.lean) takes the
 increasing union of the crossing events over integer horizons. In particular,
 with probability at least `15/16`, the path stays strictly between zero and
 four for every nonnegative time. The [example](GimleLeanTest/Probability/CubicNoiseSafety.lean)
-also checks that strict safety at level one fails at time zero. These results
-concern the explicit formula above. Identifying it as a solution of a
-stochastic integral equation is a separate question.
+also checks that strict safety at level one fails at time zero.
+
+For a Brownian version with measurable coordinates and every path continuous,
+the [integral equation](GimleLean/Probability/CubicIto.lean) proves that
+this same positive process solves `dX = (−X − X³) dt + X dB` from one.
+The identity holds almost surely at each fixed time. Both coefficients
+have finite integrated second moments on each finite interval. The
+[example](GimleLeanTest/Probability/CubicIto.lean) checks that subtracting
+the initial value and accumulated drift leaves a square-integrable
+random variable of mean zero.
 
 ## Verify
 

@@ -58,6 +58,7 @@ public import GimleLean.Probability.ContinuousItoSums
 public import GimleLean.Probability.Contraction
 public import GimleLean.Probability.CubicEuler
 public import GimleLean.Probability.CubicFactor
+public import GimleLean.Probability.CubicIto
 public import GimleLean.Probability.CubicNoise
 public import GimleLean.Probability.CubicNoiseSafety
 public import GimleLean.Probability.CubicSafety

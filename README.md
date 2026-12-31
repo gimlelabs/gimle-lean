@@ -138,6 +138,13 @@ exceptional null set suffices for all times. The
 [examples](GimleLeanTest/Probability/BrownianSquare.lean) include evaluation
 at a path-dependent time and convergence on nonnested deterministic grids.
 
+For Brownian motion with measurable coordinates, the
+[continuous crossing bound](GimleLean/Probability/SquareIntegralCrossing.lean)
+controls the probability that |B(t)² − t| reaches b by time T. The bound is
+2T²/b² for b > 0. For any continuous version of the integral of B against
+itself, the probability of reaching absolute value a > 0 is therefore at
+most T²/(2a²). At T = a = 1 this gives one half.
+
 ### Itô's formula and the product rule
 
 Fix a horizon `T` and use the dyadic subdivisions of `[0,T]`. For a real

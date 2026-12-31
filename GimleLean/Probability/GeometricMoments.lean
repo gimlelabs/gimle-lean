@@ -2,6 +2,7 @@
 
 module
 
+public import GimleLean.Probability.ExponentialPaths
 public import GimleLean.Probability.Stepped
 
 /-!
@@ -20,47 +21,9 @@ open scoped NNReal
 
 namespace GimleLean.Probability
 
-/-- The exponential multiplier for a Gaussian increment of variance h. -/
-noncomputable def geometricFactor (σ : ℝ) (h : ℝ≥0) (d : ℝ) : ℝ :=
-  Real.exp (σ * d - σ ^ 2 * (h : ℝ) / 2)
-
 /-- The difference between the exact multiplier and its left-point Euler step. -/
 noncomputable def geometricDefect (σ : ℝ) (h : ℝ≥0) (d : ℝ) : ℝ :=
   geometricFactor σ h d - (1 + σ * d)
-
-/-- An affine shift in the exponent multiplies the Gaussian moment-generating
-function by a deterministic factor. -/
-private theorem gaussian_exp_affine (h : ℝ≥0) (a b : ℝ) :
-    Integrable (fun d => Real.exp (a * d - b)) (gaussianReal 0 h) ∧
-      (∫ d, Real.exp (a * d - b) ∂gaussianReal 0 h) = Real.exp (h * a ^ 2 / 2 - b) := by
-  simp only [sub_eq_add_neg, Real.exp_add]
-  refine ⟨(integrable_exp_mul_gaussianReal a).mul_const _, ?_⟩
-  rw [integral_mul_const]
-  change mgf (fun x => x) (gaussianReal 0 h) a * _ = _
-  rw [mgf_fun_id_gaussianReal]
-  simp
-
-/-- The normalized geometric multiplier has mean one and second moment
-`exp (σ²h)`. -/
-theorem geometricFactor_moments (σ : ℝ) (h : ℝ≥0) :
-    Integrable (geometricFactor σ h) (gaussianReal 0 h) ∧
-      Integrable (fun d => geometricFactor σ h d ^ 2) (gaussianReal 0 h) ∧
-      (∫ d, geometricFactor σ h d ∂gaussianReal 0 h) = 1 ∧
-      (∫ d, geometricFactor σ h d ^ 2 ∂gaussianReal 0 h) = Real.exp (σ ^ 2 * h) := by
-  have he : (fun d => geometricFactor σ h d ^ 2) =
-      fun d => Real.exp (2 * σ * d - σ ^ 2 * (h : ℝ)) := by
-    funext d
-    rw [geometricFactor, sq, ← Real.exp_add]
-    congr 1
-    ring
-  obtain ⟨hi, hm⟩ := gaussian_exp_affine h σ (σ ^ 2 * h / 2)
-  obtain ⟨hi₂, hm₂⟩ := gaussian_exp_affine h (2 * σ) (σ ^ 2 * h)
-  refine ⟨hi, he.symm ▸ hi₂, ?_, ?_⟩
-  · rw [show (h : ℝ) * σ ^ 2 = σ ^ 2 * h from mul_comm _ _, sub_self, Real.exp_zero] at hm
-    exact hm
-  · rw [he, hm₂]
-    congr 1
-    ring
 
 /-- The covariance of the exact multiplier and its driving increment follows
 from the derivative of the Gaussian moment-generating function. -/

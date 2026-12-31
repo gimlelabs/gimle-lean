@@ -253,6 +253,22 @@ approximation and bounds the drift of the squared state before exit.
 The [worked example](GimleLeanTest/Probability/CubicSafety.lean) gives a
 bound of `1/4` for reaching either `−2` or `2` by time one.
 
+## Exponential diffusions
+
+For a jointly measurable real Brownian motion, the
+[exponential identities](GimleLean/Probability/ExponentialIto.lean)
+hold almost surely at each fixed time for every real initial value `x`.
+
+- `x exp(σB(t) − σ²t/2)` solves `dX = σX dB` for any real `σ`.
+- `x exp(B(t) − 3t/2)` solves `dX = −X dt + X dB`.
+
+The driving process in each integral is the same `B` as in the formula.
+The proof also covers a multiplier starting at one almost surely
+with continuous time derivative. It may depend on the Brownian path, provided the resulting noise
+coefficient is adapted, jointly measurable and of finite energy.
+The [examples](GimleLeanTest/Probability/ExponentialIto.lean) cover
+negative volatility, a negative initial state and zero volatility.
+
 ## One bound for all times
 
 For a standard Brownian motion `B`, put `G(t) = exp(B(t) − 3t/2)` and

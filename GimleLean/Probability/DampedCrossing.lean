@@ -23,13 +23,6 @@ open Stepped
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {B : ℝ≥0 → Ω → ℝ} {b : ℝ}
 
-/-- The exact trajectory is almost surely continuous. -/
-theorem damped_continuous (hB : IsBrownianReal B P) :
-    ∀ᵐ ω ∂P, Continuous (fun t => dampedPath B t ω) := by
-  filter_upwards [hB.cont] with ω hw
-  unfold dampedPath dampedFactor geometricFactor
-  fun_prop
-
 /-- For sufficiently many steps the mesh is at most one, as needed
 for the prefix estimate. -/
 theorem eventually_small_grid (T : ℝ≥0) :

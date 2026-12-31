@@ -19,10 +19,6 @@ open scoped NNReal
 
 namespace GimleLean.Probability
 
-/-- The exact multiplier for a Gaussian increment of variance h. -/
-noncomputable def dampedFactor (h : ℝ≥0) (d : ℝ) : ℝ :=
-  Real.exp (-(h : ℝ)) * geometricFactor 1 h d
-
 /-- The exact multiplier minus the Euler multiplier driven by the same increment. -/
 noncomputable def dampedDefect (h : ℝ≥0) (d : ℝ) : ℝ :=
   dampedFactor h d - (1 - (h : ℝ) + d)

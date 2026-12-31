@@ -118,10 +118,6 @@ theorem damped_pair_breach (T : ℝ≥0) {δ : ℝ} (hδ : 0 < δ)
 
 variable {Ω : Type*} {B : ℝ≥0 → Ω → ℝ}
 
-/-- The exponential Brownian path from one. -/
-noncomputable def dampedPath (B : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
-  dampedFactor t (B t ω)
-
 /-- The first coordinate samples the exponential exactly, whatever evaluation
 point is used in the second coordinate. -/
 theorem damped_pair_exact (h : ℝ≥0) (q : ℝ × ℝ → ℝ)

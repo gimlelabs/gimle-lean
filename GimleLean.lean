@@ -68,6 +68,8 @@ public import GimleLean.Probability.DampedEuler
 public import GimleLean.Probability.DampedMoments
 public import GimleLean.Probability.EulerItoSums
 public import GimleLean.Probability.EulerMoments
+public import GimleLean.Probability.ExponentialIto
+public import GimleLean.Probability.ExponentialPaths
 public import GimleLean.Probability.FeedbackBarrier
 public import GimleLean.Probability.FeedbackEuler
 public import GimleLean.Probability.GaussianFourthMoment

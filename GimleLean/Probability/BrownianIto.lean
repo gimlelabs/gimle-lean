@@ -4,6 +4,7 @@ module
 
 public import GimleLean.Probability.WeightedVariation
 public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.Taylor
 
 /-!
@@ -121,5 +122,59 @@ theorem HasWeightedVariation.leftSum {T : ℝ≥0} {x : ℝ≥0 → ℝ} (hw : H
   refine Finset.sum_congr rfl fun i _ => ?_
   simp only [Function.comp_apply, p, he, Real.toNNReal_coe]
   ring
+
+private theorem time_tag {g d : ℝ≥0 → ℝ} (hg : Continuous g)
+    (hd : ∀ t : ℝ, 0 < t → HasDerivAt (fun s : ℝ => g s.toNNReal) (d t.toNNReal) t)
+    {a b : ℝ≥0} (hab : a ≤ b) :
+    ∃ t ∈ Set.Icc (a : ℝ) (b : ℝ), g b - g a = d t.toNNReal * ((b : ℝ) - a) := by
+  rcases hab.eq_or_lt with rfl | h
+  · exact ⟨_, ⟨le_rfl, le_rfl⟩, by simp⟩
+  have h' := NNReal.coe_lt_coe.mpr h
+  obtain ⟨t, ht, he⟩ := exists_hasDerivAt_eq_slope (fun s : ℝ => g s.toNNReal)
+    (fun s : ℝ => d s.toNNReal) h' (hg.comp continuous_real_toNNReal).continuousOn
+    (fun u hu => hd u (a.coe_nonneg.trans_lt hu.1))
+  refine ⟨t, ⟨ht.1.le, ht.2.le⟩, ?_⟩
+  simpa only [Real.toNNReal_coe] using ((eq_div_iff (sub_ne_zero.mpr h'.ne')).mp he).symm
+
+/-- Product with a continuously differentiable time factor on a fixed path.
+The factor may itself be chosen after the path is fixed. -/
+theorem HasWeightedVariation.ito_time_mul {T : ℝ≥0} {x : ℝ≥0 → ℝ} (hw : HasWeightedVariation T x)
+    (hx : Continuous x) {f : ℝ → ℝ} (hf : ContDiff ℝ 2 f)
+    {g d : ℝ≥0 → ℝ} (hg : Continuous g) (hd : Continuous d)
+    (hgd : ∀ t : ℝ, 0 < t → HasDerivAt (fun s : ℝ => g s.toNNReal) (d t.toNNReal) t) :
+    Tendsto (dyadicLeftSum T (fun s => g s * deriv f (x s)) x) atTop
+      (𝓝 (g T * f (x T) - g 0 * f (x 0) - ∫ s in Set.Ioc (0 : ℝ) T,
+        d s.toNNReal * f (x s.toNNReal) +
+          g s.toNNReal * deriv (deriv f) (x s.toNNReal) / 2)) := by
+  choose u hu he using fun k i => taylor_tag hf hx (dyadicTime_mono T k (Nat.le_succ i))
+  choose v hv hv' using fun k i => time_tag hg hgd (dyadicTime_mono T k (Nat.le_succ i))
+  have hf' : ContDiff ℝ 1 (deriv f) := hf.deriv'
+  have hc := (hf'.continuous_deriv le_rfl).comp (hx.comp continuous_real_toNNReal)
+  have hc' := hf.continuous.comp (hx.comp continuous_real_toNNReal)
+  have hd' := hd.comp continuous_real_toNNReal
+  have hg' := hg.comp continuous_real_toNNReal
+  have hq := hw (fun p => g p.1.toNNReal * deriv (deriv f) (x p.2.toNNReal) / 2)
+    (((hg'.comp continuous_fst).mul (hc.comp continuous_snd)).div_const _)
+    (fun k i => dyadicTime T k i) u
+    (fun k i => ⟨le_rfl, NNReal.coe_le_coe.mpr (dyadicTime_mono T k (Nat.le_succ i))⟩) hu
+  have hr := dyadic_tagged_sum T (fun p => d p.1.toNNReal * f (x p.2.toNNReal))
+    ((hd'.comp continuous_fst).mul (hc'.comp continuous_snd)) v
+    (fun k i => dyadicTime T k (i + 1)) hv
+    (fun k i => ⟨NNReal.coe_le_coe.mpr (dyadicTime_mono T k (Nat.le_succ i)), le_rfl⟩)
+  have h := hr.add hq
+  erw [← intervalIntegral.integral_add ((hd'.mul hc').intervalIntegrable _ _)
+    (((hg'.mul hc).div_const 2).intervalIntegrable _ _),
+    intervalIntegral.integral_of_le T.coe_nonneg] at h
+  refine (h.const_sub (g T * f (x T) - g 0 * f (x 0))).congr (fun k => ?_)
+  have ht := Finset.sum_range_sub
+    (fun i => g (dyadicTime T k i) * f (x (dyadicTime T k i))) (2 ^ k)
+  simp only [dyadicTime_end, dyadicTime_zero] at ht
+  simp only [Real.toNNReal_coe]
+  rw [← ht, sub_eq_iff_eq_add, ← Finset.sum_add_distrib, dyadicLeftSum,
+    ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have ha := he k i
+  have hb := hv' k i
+  linear_combination g (dyadicTime T k i) * ha + f (x (dyadicTime T k (i + 1))) * hb
 
 end GimleLean.Probability

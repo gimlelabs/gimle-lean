@@ -47,9 +47,12 @@ public import GimleLean.Probability.BrownianIncrements
 public import GimleLean.Probability.Contraction
 public import GimleLean.Probability.CubicEuler
 public import GimleLean.Probability.CubicFactor
+public import GimleLean.Probability.CubicNoise
+public import GimleLean.Probability.CubicNoiseSafety
 public import GimleLean.Probability.CubicSafety
 public import GimleLean.Probability.CubicSolution
 public import GimleLean.Probability.CubicSplit
+public import GimleLean.Probability.DampedCrossing
 public import GimleLean.Probability.DampedEuler
 public import GimleLean.Probability.DampedMoments
 public import GimleLean.Probability.EulerMoments

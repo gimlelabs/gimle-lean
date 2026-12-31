@@ -57,7 +57,9 @@ public import GimleLean.Probability.DampedEuler
 public import GimleLean.Probability.DampedMoments
 public import GimleLean.Probability.EulerMoments
 public import GimleLean.Probability.FeedbackBarrier
+public import GimleLean.Probability.FeedbackEuler
 public import GimleLean.Probability.GaussianInnovations
+public import GimleLean.Probability.GeometricCrossing
 public import GimleLean.Probability.GeometricEuler
 public import GimleLean.Probability.GeometricMoments
 public import GimleLean.Probability.GridTransfer
@@ -68,7 +70,9 @@ public import GimleLean.Probability.Stepped
 public import GimleLean.Probability.SteppedTransfer
 public import GimleLean.Probability.StochasticError
 public import GimleLean.Probability.StoppedTransfer
+public import GimleLean.Probability.TimeEnergy
 public import GimleLean.Probability.WeightedError
+public import GimleLean.Probability.WeightedSquareError
 public import GimleLean.Streams.AnalyticField
 public import GimleLean.Streams.AnalyticHeat
 public import GimleLean.Streams.Burgers

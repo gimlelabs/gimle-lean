@@ -80,6 +80,26 @@ identifying the input as the Brownian driver in the Langevin equation.
 The [tests](GimleLeanTest/Probability/OUSafety.lean) include observations
 at square times, repeated times, zero volatility and a zero horizon.
 
+## Two functions of Brownian motion
+
+For a standard Brownian motion `B`, the probability of reaching either
+barrier `±b` by time `T` has the following upper bounds for `b > 0`.
+
+| Path | Upper bound |
+| --- | --- |
+| [Compensated square](GimleLean/Probability/FeedbackEuler.lean) `B(t)² − t` | `2T²/b²` |
+| [Exponential](GimleLean/Probability/GeometricCrossing.lean) `exp(σ B(t) − σ²t/2)` | `exp(σ²T)/b²` |
+
+For the compensated square, subtracting the left sum `∑ 2B(tᵢ) ΔBᵢ`
+from the target gives the sum of squared increments minus elapsed time.
+The [fourth-moment calculation](GimleLean/Probability/WeightedSquareError.lean)
+also controls sums of centred squares with weights chosen before each
+increment. If the weights have absolute value at most `M` before the first
+error crossing, the probability bound scales by `M²`. With unit weights,
+the [example](GimleLeanTest/Probability/BrownianCrossings.lean) bounds the
+probability of an absolute error of at least one anywhere on a 200-step
+grid over one time unit by `1/100`.
+
 ## From grid observations to a continuous crossing bound
 
 These modules were added after `v0.1.0`. To try them in this checkout, run

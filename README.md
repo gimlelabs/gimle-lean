@@ -127,7 +127,18 @@ must cover the step that crosses the boundary, including any overshoot.
 The [regressions](GimleLeanTest/Probability/StoppedTransfer.lean) include a
 path that exits and immediately returns.
 
-A direct pathwise argument works for additive noise. Given a standard
+Given a continuous solution from zero with additive forcing and continuous
+drift, [Euler approximation](GimleLean/Probability/AdditiveEuler.lean)
+converges uniformly at grid marks on each finite horizon if sufficiently
+short drift steps are nonexpanding on each bounded interval. The [Langevin proof](GimleLean/Probability/AdditiveLangevin.lean)
+constructs the unique solution of `dX = −θX dt + σ dB` from zero with the
+specified Brownian driver for `θ ≥ 0`. It bounds the probability of reaching
+either barrier `±b` by time `T` by `σ²T/b²` for `b > 0`. The
+[example](GimleLeanTest/Probability/AdditiveLangevin.lean) proves that for
+`θ = 1` and `σ = 1/2` the path stays strictly inside `(−1,1)` through time one
+with probability at least `3/4`.
+
+The same Euler argument applies to a nonlinear drift. Given a standard
 Brownian motion `B`, the equation
 `dX = −X³ dt + dB` with `X₀ = 0` has a continuous solution satisfying
 `P(∃ t ∈ [0,T], |Xₜ| ≥ b) ≤ T/b²` for `b > 0`.

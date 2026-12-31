@@ -43,6 +43,8 @@ public import GimleLean.PDE.ColeHopfFinite
 public import GimleLean.PDE.GalerkinCoupling
 public import GimleLean.PDE.GalerkinFamily
 public import GimleLean.PDE.ResidualPDE
+public import GimleLean.Probability.AdditiveEuler
+public import GimleLean.Probability.AdditiveLangevin
 public import GimleLean.Probability.BrownianIncrements
 public import GimleLean.Probability.Contraction
 public import GimleLean.Probability.CubicEuler

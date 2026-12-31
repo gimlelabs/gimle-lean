@@ -36,6 +36,7 @@ public import GimleLeanTest.PDE.GalerkinFamily
 public import GimleLeanTest.PDE.MildDegreeThree
 public import GimleLeanTest.PDE.MildTable
 public import GimleLeanTest.PDE.ResidualPDE
+public import GimleLeanTest.Probability.AdditiveLangevin
 public import GimleLeanTest.Probability.Approximation
 public import GimleLeanTest.Probability.BrownianCrossings
 public import GimleLeanTest.Probability.BrownianSafety

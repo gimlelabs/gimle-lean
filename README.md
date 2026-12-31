@@ -60,6 +60,26 @@ The modules document their statements and assumptions. Import `GimleLean` to
 load the whole library, or import individual modules for a smaller dependency
 surface.
 
+## Uneven observations of an Ornstein–Uhlenbeck process
+
+For a centred Gaussian process with the zero-start Ornstein–Uhlenbeck
+covariance, subtract the previous observation multiplied by `exp(−θh)`,
+where `θ > 0` is the mean-reversion rate and `h` is the time between
+observations. The [innovations](GimleLean/Probability/OUInnovations.lean)
+are independent Gaussians on any deterministic nondecreasing grid. Their
+variances are `σ²(1 − exp(−2θh))/(2θ)`, including zero for repeated times.
+The [Gaussian argument](GimleLean/Probability/GaussianInnovations.lean)
+allows deterministic coefficients that vary by observation index, subject
+to the stated mean and covariance recurrences.
+
+With almost surely continuous paths, the probability of reaching either
+barrier `±b` by time `T` is at most `σ²T/b²` for `b > 0`.
+The [proof](GimleLean/Probability/OUSafety.lean) constructs an example
+by rescaling a time-changed Brownian motion. This gives the OU law without
+identifying the input as the Brownian driver in the Langevin equation.
+The [tests](GimleLeanTest/Probability/OUSafety.lean) include observations
+at square times, repeated times, zero volatility and a zero horizon.
+
 ## From grid observations to a continuous crossing bound
 
 These modules were added after `v0.1.0`. To try them in this checkout, run

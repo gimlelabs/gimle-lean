@@ -99,6 +99,30 @@ For example, two equal steps on the unit interval give mean-square error
 `1/4`. The [tests](GimleLeanTest/Probability/BrownianIntegrand.lean)
 also cover repeated times and the empty partition.
 
+### Quadratic variation and the compensated square
+
+On a deterministic partition of `[0,T]`, write `Q = ∑ᵢ (ΔBᵢ)²`.
+The [quadratic variation proof](GimleLean/Probability/BrownianVariation.lean)
+gives `E[Q] = T` and `E[(Q − T)²] = 2 ∑ᵢ Δtᵢ²`. Thus the sums converge
+to `T` in mean square exactly when the largest interval shrinks to zero.
+The grids may be uneven or nonnested, and observation times may repeat.
+If the sums of squared widths are summable across the sequence, convergence
+also holds almost surely. Dyadic partitions satisfy this condition.
+
+At a fixed horizon, the left sums and quadratic sums converge together
+along dyadic grids. The [square identity](GimleLean/Probability/BrownianSquare.lean)
+follows by telescoping the change in `B²` on each grid.
+
+```text
+∫₀ᵀ Bₜ dBₜ = (B_T² − T) / 2   almost surely.
+```
+
+For Brownian motion with almost surely continuous paths, the right side
+defines a continuous version. For any such version of the integral, one
+exceptional null set suffices for all times. The
+[examples](GimleLeanTest/Probability/BrownianSquare.lean) include evaluation
+at a path-dependent time and convergence on nonnested deterministic grids.
+
 ## Uneven observations of an Ornstein–Uhlenbeck process
 
 For a centred Gaussian process with the zero-start Ornstein–Uhlenbeck

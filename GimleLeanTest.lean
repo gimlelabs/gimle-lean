@@ -41,7 +41,9 @@ public import GimleLeanTest.Probability.Approximation
 public import GimleLeanTest.Probability.BrownianCrossings
 public import GimleLeanTest.Probability.BrownianIntegrand
 public import GimleLeanTest.Probability.BrownianSafety
+public import GimleLeanTest.Probability.BrownianSquare
 public import GimleLeanTest.Probability.BrownianStep
+public import GimleLeanTest.Probability.BrownianVariation
 public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.EulerMoments

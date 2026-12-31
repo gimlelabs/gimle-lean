@@ -100,6 +100,13 @@ the [example](GimleLeanTest/Probability/BrownianCrossings.lean) bounds the
 probability of an absolute error of at least one anywhere on a 200-step
 grid over one time unit by `1/100`.
 
+For a jointly measurable drift with finite expected square energy, the
+[drift estimate](GimleLean/Probability/TimeEnergy.lean) bounds the mean
+squared error of holding the drift fixed by the horizon times its integrated
+mean squared deviation. The frozen value may be random. Using the initial
+observation requires checking its square integrability separately, since
+the time integral excludes zero.
+
 ## From grid observations to a continuous crossing bound
 
 These modules were added after `v0.1.0`. To try them in this checkout, run

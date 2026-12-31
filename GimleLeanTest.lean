@@ -46,6 +46,7 @@ public import GimleLeanTest.Probability.OUSafety
 public import GimleLeanTest.Probability.Stepped
 public import GimleLeanTest.Probability.SteppedTransfer
 public import GimleLeanTest.Probability.StoppedTransfer
+public import GimleLeanTest.Probability.TimeEnergy
 public import GimleLeanTest.Streams.AnalyticHeat
 public import GimleLeanTest.Streams.Burgers
 public import GimleLeanTest.Streams.Coefficients

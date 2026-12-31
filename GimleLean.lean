@@ -67,6 +67,7 @@ public import GimleLean.Probability.Stepped
 public import GimleLean.Probability.SteppedTransfer
 public import GimleLean.Probability.StochasticError
 public import GimleLean.Probability.StoppedTransfer
+public import GimleLean.Probability.TimeEnergy
 public import GimleLean.Probability.WeightedError
 public import GimleLean.Probability.WeightedSquareError
 public import GimleLean.Streams.AnalyticField

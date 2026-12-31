@@ -52,11 +52,13 @@ public import GimleLeanTest.Probability.CubicIto
 public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.DriftDiffusionDefect
+public import GimleLeanTest.Probability.EulerConvergence
 public import GimleLeanTest.Probability.EulerItoSums
 public import GimleLeanTest.Probability.EulerMoments
 public import GimleLeanTest.Probability.EulerSchemes
 public import GimleLeanTest.Probability.ExponentialIto
 public import GimleLeanTest.Probability.ItoIntegral
+public import GimleLeanTest.Probability.MaximalEulerError
 public import GimleLeanTest.Probability.OUSafety
 public import GimleLeanTest.Probability.Stepped
 public import GimleLeanTest.Probability.SteppedTransfer

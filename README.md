@@ -179,6 +179,25 @@ bounds the squared bias by 16 K² h³ (f(x)² + g(x)²) and the second moment by
 64 K² h² (f(x)² + g(x)²) when h ≤ 1 and 32 K² h ≤ 1. This uses a common
 Brownian increment, finite drift energy and an Itô representation at each time.
 
+### From one step to a whole grid
+
+`drift_diffusion_euler_maximal` bounds the probability that any of the first
+n steps has absolute error at least δ. Both coefficients must vanish at zero.
+Under the same small-step restrictions, the bound is
+
+```text
+exp((2K + 19K² + 2) n h) · 416 K⁴ h x₀² / δ².
+```
+
+The driving inputs within each grid are independent. Each input must preserve
+the joint law of the endpoint and its Brownian increment at every deterministic
+starting value. Given a coupling to the same target process on every sufficiently
+fine uniform grid of fixed duration, `drift_diffusion_euler_convergence` gives
+convergence of the maximum grid error in probability.
+`continuous_safety_of_maximal_error` passes crossing estimates at lower levels
+on arbitrarily fine grids to a continuous path. Continuity of the probability
+bound at the barrier allows a touch between observations.
+
 ## Uneven observations of an Ornstein–Uhlenbeck process
 
 For a centred Gaussian process with the zero-start Ornstein–Uhlenbeck

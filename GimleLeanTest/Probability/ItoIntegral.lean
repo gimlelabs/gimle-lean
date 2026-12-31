@@ -33,6 +33,24 @@ example [IsProbabilityMeasure P] (hB : IsPreBrownianReal B P) :
   rw [itoIntegral_interval, itoIntegral_interval, ItoInterval.inner_increment]
   norm_num [I, J]
 
+/-- The later weight sees the path during the earlier interval. On (1,3]
+and (2,4] the overlap and the expected product of the weights are both one. -/
+example (hB : IsPreBrownianReal B P) :
+    let I : ItoInterval B P := ⟨1, 3, by norm_num, B 1, brownianPast_eval B le_rfl,
+      (hB.isGaussianProcess.hasGaussianLaw_eval 1).memLp_two⟩
+    let J : ItoInterval B P := ⟨2, 4, by norm_num, B 2, brownianPast_eval B le_rfl,
+      (hB.isGaussianProcess.hasGaussianLaw_eval 2).memLp_two⟩
+    inner ℝ (I.increment hB) (J.increment hB) = 1 := by
+  intro I J
+  have := (hB.hasLaw_eval 0).isProbabilityMeasure
+  have he := hB.covariance_eval 1 2
+  rw [covariance_eq_sub (hB.isGaussianProcess.hasGaussianLaw_eval _).memLp_two
+    (hB.isGaussianProcess.hasGaussianLaw_eval _).memLp_two, hB.integral_eval,
+    zero_mul, sub_zero, NNReal.coe_min] at he
+  rw [ItoInterval.inner_increment]
+  norm_num [I, J, Pi.mul_apply] at he ⊢
+  exact he
+
 /-- A zero-length interval has zero integral. -/
 example (hB : IsPreBrownianReal B P) (I : ItoInterval B P) (h : I.stop = I.start) :
     itoIntegral hB I.integrand = 0 := by

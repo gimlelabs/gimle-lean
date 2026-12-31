@@ -39,6 +39,7 @@ public import GimleLeanTest.PDE.ResidualPDE
 public import GimleLeanTest.Probability.AdditiveLangevin
 public import GimleLeanTest.Probability.Approximation
 public import GimleLeanTest.Probability.BrownianCrossings
+public import GimleLeanTest.Probability.BrownianIntegrand
 public import GimleLeanTest.Probability.BrownianSafety
 public import GimleLeanTest.Probability.BrownianStep
 public import GimleLeanTest.Probability.CubicNoiseSafety

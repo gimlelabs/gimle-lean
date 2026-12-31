@@ -42,6 +42,7 @@ public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.EulerMoments
 public import GimleLeanTest.Probability.EulerSchemes
+public import GimleLeanTest.Probability.OUSafety
 public import GimleLeanTest.Probability.Stepped
 public import GimleLeanTest.Probability.SteppedTransfer
 public import GimleLeanTest.Probability.StoppedTransfer

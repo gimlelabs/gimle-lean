@@ -39,12 +39,14 @@ public import GimleLeanTest.PDE.ResidualPDE
 public import GimleLeanTest.Probability.AdditiveLangevin
 public import GimleLeanTest.Probability.Approximation
 public import GimleLeanTest.Probability.BrownianCrossings
+public import GimleLeanTest.Probability.BrownianIntegrand
 public import GimleLeanTest.Probability.BrownianSafety
 public import GimleLeanTest.Probability.BrownianStep
 public import GimleLeanTest.Probability.CubicNoiseSafety
 public import GimleLeanTest.Probability.CubicSafety
 public import GimleLeanTest.Probability.EulerMoments
 public import GimleLeanTest.Probability.EulerSchemes
+public import GimleLeanTest.Probability.ItoIntegral
 public import GimleLeanTest.Probability.OUSafety
 public import GimleLeanTest.Probability.Stepped
 public import GimleLeanTest.Probability.SteppedTransfer

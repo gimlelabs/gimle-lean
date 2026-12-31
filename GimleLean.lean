@@ -46,6 +46,8 @@ public import GimleLean.PDE.ResidualPDE
 public import GimleLean.Probability.AdditiveEuler
 public import GimleLean.Probability.AdditiveLangevin
 public import GimleLean.Probability.BrownianIncrements
+public import GimleLean.Probability.BrownianIntegrand
+public import GimleLean.Probability.BrownianInterval
 public import GimleLean.Probability.BrownianStep
 public import GimleLean.Probability.Contraction
 public import GimleLean.Probability.CubicEuler
@@ -66,6 +68,7 @@ public import GimleLean.Probability.GeometricCrossing
 public import GimleLean.Probability.GeometricEuler
 public import GimleLean.Probability.GeometricMoments
 public import GimleLean.Probability.GridTransfer
+public import GimleLean.Probability.ItoIntegral
 public import GimleLean.Probability.OUInnovations
 public import GimleLean.Probability.OUSafety
 public import GimleLean.Probability.SplitEuler

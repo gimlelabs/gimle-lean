@@ -72,7 +72,32 @@ weights gives the exact squared L² distance between the sums.
 
 In the [examples](GimleLeanTest/Probability/BrownianStep.lean), the sum
 `B₀(B₁ − B₀) + B₁(B₂ − B₁) + B₂(B₃ − B₂)` has second moment three.
-The module covers finite step integrands.
+
+The [Brownian integral](GimleLean/Probability/ItoIntegral.lean) extends
+these sums by continuity to the closed span of elementary adapted
+integrands in L²(dt; L²(P)). Each elementary integrand is a random weight
+on a deterministic interval, measurable for the raw Brownian past at
+its start. The [covariance formula](GimleLean/Probability/BrownianInterval.lean)
+multiplies the overlap length by the expected product of the weights.
+This handles unrelated grids. The values on elementary intervals determine
+the linear isometry into L²(P) uniquely.
+All integrals in this domain have mean zero.
+
+### How should we sample Brownian motion?
+
+For [Brownian motion as the integrand](GimleLean/Probability/BrownianIntegrand.lean),
+the integral of `Bₜ` against `dBₜ` from zero to `T` has second moment `T²/2`.
+On a deterministic partition with `n > 0` intervals, the mean-square error
+of the left-endpoint sum is exactly
+
+```text
+½ ∑ᵢ Δtᵢ² = T²/(2n) + ½ ∑ᵢ (Δtᵢ − T/n)².
+```
+
+Equal spacing uniquely minimizes this error among those left sums.
+For example, two equal steps on the unit interval give mean-square error
+`1/4`. The [tests](GimleLeanTest/Probability/BrownianIntegrand.lean)
+also cover repeated times and the empty partition.
 
 ## Uneven observations of an Ornstein–Uhlenbeck process
 

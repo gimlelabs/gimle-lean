@@ -93,14 +93,16 @@ private theorem increment_mean (hB : IsPreBrownianReal B P) (s u : ℝ≥0) :
     (∫ ω, (B u - B s) ω ∂P) = 0 := by
   rw [(hB.hasLaw_sub u s).integral_eq, integral_id_gaussianReal]
 
-private theorem weighted_increment_mean (hB : IsPreBrownianReal B P) (hs : s ≤ u)
+/-- An integrable weight known at the left endpoint gives a centred increment. -/
+theorem weighted_increment_mean (hB : IsPreBrownianReal B P) (hs : s ≤ u)
     (hx : Measurable[brownianPast B s] X) (hi : Integrable X P) :
     (∫ ω, X ω * (B u - B s) ω ∂P) = 0 := by
   rw [(indepFun_brownian_increment hB hs hx).integral_fun_mul_eq_mul_integral
     hi.aestronglyMeasurable (hB.hasLaw_sub u s).aemeasurable.aestronglyMeasurable,
     increment_mean hB, mul_zero]
 
-private theorem weighted_increment_sq (hB : IsPreBrownianReal B P) (hs : s ≤ u)
+/-- Second moment of a single increment with a square-integrable past weight. -/
+theorem weighted_increment_sq (hB : IsPreBrownianReal B P) (hs : s ≤ u)
     (hx : Measurable[brownianPast B s] X) (hi : MemLp X 2 P) :
     MemLp (X * (B u - B s)) 2 P ∧
     (∫ ω, (X ω * (B u - B s) ω) ^ 2 ∂P) =
